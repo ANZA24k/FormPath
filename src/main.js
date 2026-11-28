@@ -131,7 +131,7 @@ function download(value,name){
 function bind(){
   document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();if(busy)return;view=b.dataset.nav;render();}));
   document.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.review;view="detail";render();}));
-  $("connect")?.addEventListener("click",()=>guard(async()=>{connection=await connectWallet();mode="wallet";toast("Wallet connected to Studionet.");}));
+  $("connect")?.addEventListener("click",()=>guard(async()=>{connection=await connectWallet();mode="wallet";render();toast("Wallet connected to Studionet.");}));
   $("studio-mode")?.addEventListener("click",()=>{mode=mode==="studio"?"wallet":"studio";if(view!=="detail"&&view!=="new")view="settings";render();toast(mode==="studio"?"Studio workflow selected. Execute copied methods in Studio.":"MetaMask workflow selected.");});
   $("refresh")?.addEventListener("click",()=>guard(refresh));
   $("open-form")?.addEventListener("submit",e=>{e.preventDefault();const id=$("open-id").value;guard(()=>loadReview(id));});
@@ -154,8 +154,8 @@ function bind(){
   });
   bindTx();
 }
-window.ethereum?.on?.("accountsChanged",()=>{clearWallet();connection="";toast("Wallet account changed. Reconnect before signing.");render();});
-window.ethereum?.on?.("chainChanged",()=>{clearWallet();connection="";toast("Wallet network changed. Reconnect to Studionet.");render();});
+window.ethereum?.on?.("accountsChanged",()=>{clearWallet();connection="";render();toast("Wallet account changed. Reconnect before signing.");});
+window.ethereum?.on?.("chainChanged",()=>{clearWallet();connection="";render();toast("Wallet network changed. Reconnect to Studionet.");});
 render();
 
 function bindTx(){

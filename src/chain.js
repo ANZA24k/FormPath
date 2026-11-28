@@ -12,8 +12,10 @@ export async function connectWallet(){
   const accounts=await window.ethereum.request({method:"eth_requestAccounts"});
   if(!accounts?.length || !addressPattern.test(accounts[0]))throw Error("No wallet account was provided.");
   account=accounts[0];
-  wallet=createClient({chain:studionet,account,provider:window.ethereum});
-  await wallet.connect("studionet");
+  const nextAccount=account;
+  const nextWallet=createClient({chain:studionet,account:nextAccount,provider:window.ethereum});
+  await nextWallet.connect("studionet");
+  account=nextAccount;wallet=nextWallet;
   return account;
 }
 export function contractAddress(){

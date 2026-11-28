@@ -1,0 +1,115 @@
+{
+  "version": "formpath/1",
+  "title": "Workshop with an unintended contact gate",
+  "publisher": "FormPath sample organization (fictional)",
+  "policy": {
+    "text": "Open Workshop registration policy, version 1. Attendance is open only to adults. Adult status must be answered yes; no or a missing answer is not eligible. An email contact is required for every eligible registration. The contact field must remain visible. No other information or eligibility restrictions apply.",
+    "scope": "Exhaustive verification of this two-field registration model. adult=yes/no/missing are the complete adult-status choices; contact=provided/missing represents contact presence. This fictional fixture does not claim to be an external organization's policy.",
+    "eligibility": [
+      {
+        "id": "adult-only",
+        "quote": "Adult status must be answered yes; no or a missing answer is not eligible.",
+        "when": [
+          [
+            {
+              "field": "adult",
+              "equals": "yes"
+            }
+          ]
+        ]
+      }
+    ],
+    "required": [
+      {
+        "id": "contact-required",
+        "quote": "An email contact is required for every eligible registration.",
+        "field": "contact",
+        "when": [
+          []
+        ]
+      }
+    ]
+  },
+  "fields": [
+    {
+      "id": "adult",
+      "values": [
+        "yes",
+        "no",
+        "__MISSING__"
+      ],
+      "visible": [
+        []
+      ],
+      "required": []
+    },
+    {
+      "id": "contact",
+      "values": [
+        "provided",
+        "__MISSING__"
+      ],
+      "visible": [
+        []
+      ],
+      "required": [
+        []
+      ]
+    }
+  ],
+  "start": "adult-check",
+  "nodes": [
+    {
+      "id": "adult-check",
+      "condition": [
+        [
+          {
+            "field": "adult",
+            "equals": "yes"
+          }
+        ]
+      ],
+      "yes": "contact-check",
+      "no": "REJECT"
+    },
+    {
+      "id": "contact-check",
+      "condition": [
+        [
+          {
+            "field": "contact",
+            "equals": "__MISSING__"
+          }
+        ]
+      ],
+      "yes": "ACCEPT",
+      "no": "REJECT"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Adult with contact",
+      "answers": {
+        "adult": "yes",
+        "contact": "provided"
+      },
+      "expected": "ACCEPT"
+    },
+    {
+      "name": "Non-adult excluded",
+      "answers": {
+        "adult": "no",
+        "contact": "provided"
+      },
+      "expected": "REJECT"
+    },
+    {
+      "name": "Missing adult response",
+      "answers": {
+        "adult": "__MISSING__",
+        "contact": "__MISSING__"
+      },
+      "expected": "REJECT"
+    }
+  ]
+}

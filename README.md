@@ -6,7 +6,7 @@ FormPath helps organizations find the gap between a published application policy
 ## Status
 **Source implementation; not yet a verified live deployment.** The execution environment disconnected during development. Contract deployment, GenVM execution, browser QA, MetaMask signing and Studio-wallet transaction evidence are pending. No address, explorer link, website URL or successful live transaction is claimed.
 
-Automated source checks run in [GitHub Actions](https://github.com/ANZA24k/FormPath/actions). Check the actual run conclusion; the presence of a workflow is not proof it passed.
+Source checks passed in [GitHub Actions](https://github.com/ANZA24k/FormPath/actions/runs/46131262947): 28 Python tests, 5 JavaScript tests, syntax/compilation checks and the website build. These do not establish successful GenVM or wallet execution. See [the verification record](docs/EVIDENCE-RUN.md).
 
 ## What is implemented
 - Standalone Python Intelligent Contract with immutable review commitments and owner-only locking.
